@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио художника</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">🎨 Pink<span>Art</span></h1>
+    <nav>
+      <a href="#gallery">Галерея</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Добро пожаловать в мой розовый мир</h2>
+    <p>Цифровые картины, портреты и вдохновение в каждом мазке.</p>
+    <a href="#gallery" class="btn">Мои работы</a>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <h2>🖼️ Галерея</h2>
+    <div class="grid">
+      <img src="https://picsum.photos/400/400?random=1" alt="Рисунок 1">
+      <img src="https://picsum.photos/400/400?random=2" alt="Рисунок 2">
+      <img src="https://picsum.photos/400/400?random=3" alt="Рисунок 3">
+      <img src="https://picsum.photos/400/400?random=4" alt="Рисунок 4">
+      <img src="https://picsum.photos/400/400?random=5" alt="Рисунок 5">
+      <img src="https://picsum.photos/400/400?random=6" alt="Рисунок 6">
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>👩‍🎨 Обо мне</h2>
+    <p>Привет! Меня зовут <b>PinkGhost</b>. Я художник, создаю картины в розово-сказочном стиле. Люблю передавать эмоции через цвета и свет.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>📬 Контакты</h2>
+    <form onsubmit="alert('Спасибо за сообщение!'); return false;">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="email" placeholder="Ваш Email" required>
+      <textarea placeholder="Ваше сообщение" required></textarea>
+      <button class="btn">Отправить</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> PinkArt. Все права защищены.</p>
+  </footer>
+
+  <script>
+    // Год в футере
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Анимация появления картинок
+    const imgs = document.querySelectorAll(".grid img");
+    imgs.forEach(img => {
+      img.addEventListener("mouseenter", () => img.classList.add("hover"));
+      img.addEventListener("mouseleave", () => img.classList.remove("hover"));
+    });
+  </script>
+</body>
+</html>
